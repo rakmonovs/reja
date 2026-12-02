@@ -32,6 +32,10 @@ app.get("/", (request, response) => {
   response.render("harid", { user });
 });
 
+app.get("/author", (request, response) => {
+  response.render("author", { user });
+});
+
 const server = http.createServer(app);
 const port = process.env.PORT || 3000;
 
