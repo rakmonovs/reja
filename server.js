@@ -1,47 +1,35 @@
-console.log("Web Serverni boshlash");
-
-const express = require("express");
 const http = require("http");
-const fs = require("fs");
+const mongodb = require("mongodb");
 
-const app = express();
+let db;
+const connectionString =
+  "mongodb+srv://jackjra674_db_user:JACK6670@cluster0.mub8nve.mongodb.net/reja";
 
-let user;
+mongodb.connect(
+  connectionString,
+  {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  },
+  (err, client) => {
+    if (err) console.log("ERROR on connection MongoDB", err);
+    else {
+      console.log("MongoDB connection succeed");
+      module.exports = client;
+      const app = require("./app");
+      const server = http.createServer(app);
+      let PORT = 3000;
+      server.listen(PORT, () => {
+        console.log(
+          `The server is running successfully on port: http://localhost:${PORT},`
+        );
+      });
+    }
+  },
+);
 
-fs.readFile("database/user.json", "utf8", (error, data) => {
-  if (error) {
-    console.log("ERROR:", error);
-    return;
-  }
 
-  user = JSON.parse(data);
-});
 
-app.use(express.static("public"));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-app.set("views", "views");
-app.set("view engine", "ejs");
-
-app.post("/creat-itam", (request, response) => {
-  response.send("<h1>WELCOME TO IT WORLD</h1>");
-});
-
-app.get("/", (request, response) => {
-  response.render("harid", { user });
-});
-
-app.get("/author", (request, response) => {
-  response.render("author", { user });
-});
-
-const server = http.createServer(app);
-const port = process.env.PORT || 3000;
-
-server.listen(port, () => {
-  console.log(`The server is running successfully on port: ${port}`);
-});
 
 
 
