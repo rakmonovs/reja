@@ -1,37 +1,47 @@
-// MITASK A
-// Harf sifatida kiritilgan birinchi parametr, 
-// kiritilgan ikkinchi parametr tarkibida nechta ekanligini qaytaruvchi
-// Funktsiya tuzing
+// TASK B: 
+// Shunday function tuzing, u 1ta string parametrga ega bolsin, 
+// hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+// MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
 
-// Masalan: countLetter("e", "engineer")
-// 'engineer' so'zi tarkibida 'e' harfi 3 marotaba takrorlanganligi uchun
-// 3 sonini qaytaradi
-
-
-
-const e = require("express");
-
-function countLetter(letter, word) {
+function countDigits(text) {
   let count = 0;
 
-  for (let e = 0; e < word.length; e++) {
-    if (word[e] === letter) {
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] >= "0" && text[i] <= "9") {
       count++;
     }
   }
 
-  return count === 0
-    ? "uzur, bu yerda u harf yo'q"
-    : count;
+  return count;
 }
 
-console.log(countLetter("e", "eshmat is engineer"));
+console.log(countDigits("ad2a54y79wet0sfgb96")); // 8
 
 
+// MITASK A
+// Harf sifatida kiritilgan birinchi parametr,
+// kiritilgan ikkinchi parametr tarkibida nechta ekanligini qaytaruvchi
+// Funktsiya tuzing
+
+// function countLetter(letter, word) {
+//   let count = 0;
+
+//   for (let i = 0; i < word.length; i++) {
+//     if (word[i] === letter) {
+//       count++;
+//     }
+//   }
+
+//   return count === 0
+//     ? "uzur, bu yerda u harf yo'q"
+//     : count;
+// }
+
+// console.log(countLetter("e", "eshmat is engineer"));
 
 
-
-
+// //function countDigits(text) {
+  
 
 // 21 DARS: NodeJs event loop va Callback functionni urganamiz..
 
