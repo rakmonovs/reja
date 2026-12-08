@@ -4,123 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>REJA VA MAQSADLAR</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/main.css">
 </head>
 <body class="reja-page">
-  <main class="reja-shell">
-    <section class="reja-card">
-      <h1 class="reja-title">REJA VA MAQSADLAR</h1>
+  <main class="reja-card">
+    <h1 class="reja-title">REJA VA MAQSADLAR</h1>
 
-      <form class="goal-form" action="/creat-itam" method="POST">
-        <label class="sr-only" for="rejaInput">Yangi maqsad</label>
-        <input id="rejaInput" name="reja" type="text" placeholder="Yangi maqsadingizni kiriting..." autocomplete="off">
-        <button class="add-goal" type="submit">Yangi Reja Qo‘shish</button>
-      </form>
+    <form class="goal-form" action="/creat-itam" method="POST">
+      <input name="reja" type="text" placeholder="" autocomplete="off">
+      <button class="add-goal" type="submit">Yangi Reja Qo‘shish</button>
+    </form>
 
-      <div class="goals-head">
-        <button id="clearGoals" class="clear-goals" type="button">Hamma Rejalarni O‘chirish</button>
-      </div>
+    <ul class="goal-list">
+      <% if (typeof plans !== 'undefined' && plans && plans.length) { %>
+        <% plans.forEach((plan) => { %>
+          <li class="goal-item">
+            <span class="goal-text"><%= plan.reja %></span>
+            <span class="goal-actions">
+              <button class="edit-goal" type="button">Organirish</button>
+              <button class="delete-goal" type="button">Ochirash</button>
+            </span>
+          </li>
+        <% }) %>
+      <% } else { %>
+        <li class="goal-item">
+          <span class="goal-text">engliz tilini organamiz</span>
+          <span class="goal-actions">
+            <button class="edit-goal" type="button">Organirish</button>
+            <button class="delete-goal" type="button">Ochirash</button>
+          </span>
+        </li>
+        <li class="goal-item">
+          <span class="goal-text">ITni organamiz</span>
+          <span class="goal-actions">
+            <button class="edit-goal" type="button">Organirish</button>
+            <button class="delete-goal" type="button">Ochirash</button>
+          </span>
+        </li>
+        <li class="goal-item">
+          <span class="goal-text">NodeJS Express framework organamiz</span>
+          <span class="goal-actions">
+            <button class="edit-goal" type="button">Organirish</button>
+            <button class="delete-goal" type="button">Ochirash</button>
+          </span>
+        </li>
+        <li class="goal-item">
+          <span class="goal-text">Python Django framework organamiz</span>
+          <span class="goal-actions">
+            <button class="edit-goal" type="button">Organirish</button>
+            <button class="delete-goal" type="button">Ochirash</button>
+          </span>
+        </li>
+        <li class="goal-item">
+          <span class="goal-text">PHP codeignitor framework organamiz</span>
+          <span class="goal-actions">
+            <button class="edit-goal" type="button">Organirish</button>
+            <button class="delete-goal" type="button">Ochirash</button>
+          </span>
+        </li>
+      <% } %>
+    </ul>
 
-      <ul id="goalList" class="goal-list">
-        <% if (plans && plans.length) { %>
-          <% plans.forEach((plan) => { %>
-            <li class="goal-item" data-id="<%= plan._id %>">
-              <span class="goal-dot"><i class="fa-solid fa-check"></i></span>
-              <span class="goal-text"><%= plan.reja %></span>
-              <button class="delete-goal" type="button" aria-label="Rejani o‘chirish">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </li>
-          <% }) %>
-        <% } else { %>
-          <li class="empty-goals">Hozircha rejalaringiz yo‘q.</li>
-        <% } %>
-      </ul>
-    </section>
-
-    <section class="media-card" aria-label="Audio player">
-      <div class="media-art">
-        <button id="bigPlay" class="big-play" type="button" aria-label="Ijroni boshlash">
-          <i class="fa-solid fa-play"></i>
-        </button>
-      </div>
-
-      <div class="media-controls">
-        <button id="previousTrack" class="control-round" type="button" aria-label="Oldingi">
-          <i class="fa-solid fa-backward-step"></i>
-        </button>
-        <button id="playPause" class="play-button" type="button" aria-label="Ijroni boshlash">
-          <i class="fa-solid fa-play"></i>
-        </button>
-        <div class="timeline-wrap">
-          <input id="progress" class="progress" type="range" min="0" max="100" value="0" aria-label="Ijro holati">
-          <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
-        </div>
-        <audio id="audio" preload="metadata"><source src="" type="audio/mpeg"></audio>
-      </div>
-    </section>
+    <button class="clear-goals" type="button">Hamma Rejalarni O‘chirish</button>
   </main>
-
-  <script>
-    const audio = document.getElementById('audio');
-    const playPause = document.getElementById('playPause');
-    const bigPlay = document.getElementById('bigPlay');
-    const progress = document.getElementById('progress');
-    const currentTime = document.getElementById('currentTime');
-    const duration = document.getElementById('duration');
-    let demoPlaying = false;
-
-    const formatTime = (seconds) => {
-      if (!Number.isFinite(seconds)) return '0:00';
-      const minutes = Math.floor(seconds / 60);
-      const remaining = Math.floor(seconds % 60);
-      return `${minutes}:${remaining.toString().padStart(2, '0')}`;
-    };
-
-    const setPlayIcon = (playing) => {
-      const icon = playing ? 'fa-pause' : 'fa-play';
-      playPause.innerHTML = `<i class="fa-solid ${icon}"></i>`;
-      bigPlay.innerHTML = `<i class="fa-solid ${icon}"></i>`;
-    };
-
-    const togglePlayback = async () => {
-      if (audio.src) {
-        if (audio.paused) await audio.play();
-        else audio.pause();
-      } else {
-        demoPlaying = !demoPlaying;
-        setPlayIcon(demoPlaying);
-      }
-    };
-
-    playPause.addEventListener('click', togglePlayback);
-    bigPlay.addEventListener('click', togglePlayback);
-    audio.addEventListener('play', () => setPlayIcon(true));
-    audio.addEventListener('pause', () => setPlayIcon(false));
-    audio.addEventListener('loadedmetadata', () => duration.textContent = formatTime(audio.duration));
-    audio.addEventListener('timeupdate', () => {
-      currentTime.textContent = formatTime(audio.currentTime);
-      progress.value = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-    });
-    progress.addEventListener('input', () => {
-      if (audio.duration) audio.currentTime = (progress.value / 100) * audio.duration;
-    });
-    document.getElementById('previousTrack').addEventListener('click', () => { if (audio.duration) audio.currentTime = 0; });
-
-    document.querySelectorAll('.delete-goal').forEach((button) => {
-      button.addEventListener('click', async () => {
-        const item = button.closest('.goal-item');
-        const response = await fetch(`/plans/${item.dataset.id}`, { method: 'DELETE' });
-        if (response.ok) item.remove();
-      });
-    });
-
-    document.getElementById('clearGoals').addEventListener('click', async () => {
-      if (!confirm('Hamma rejalarni o‘chirmoqchimisiz?')) return;
-      const response = await fetch('/plans', { method: 'DELETE' });
-      if (response.ok) window.location.reload();
-    });
-  </script>
 </body>
 </html>

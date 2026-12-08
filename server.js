@@ -21,7 +21,7 @@ mongodb.connect(
       let PORT = 3000;
       server.listen(PORT, () => {
         console.log(
-          `The server is running successfully on port: http://localhost:${PORT}`,
+          `The server is running successfully on port: ${PORT},  http://localhost:${PORT}`,
         );
       });
     }
