@@ -10,6 +10,8 @@ mongodb.connect(
   {
     useNewUrlParser: true,
     useUnifiedTopology: true,
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 5000,
   },
   (err, client) => {
     if (err) console.log("ERROR on connection MongoDB", err);

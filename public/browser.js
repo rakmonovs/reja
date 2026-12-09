@@ -1,3 +1,5 @@
+// const { response } = require("../app");
+
 console.log("FrontEnd JS ishga tushdi");
 function itemTemplate(item) {
 return `<li class="goal-item"> 
@@ -40,4 +42,30 @@ axios
     .catch(err =>{
         console.log("Iltimos qaytadan hartakat qling");
     });
+});
+
+document.addEventListener("click", function (e) {
+    console.log("DELETE Click ishladi");
+    //delete oprn
+    console.log(e.target);
+    if (e.target.classList.contains("delete-goal")) {
+        if (confirm("Aniq uchirmoqchmsiz")) {
+          axios
+          .post("/delete-itam", {id: e.target.getAttribute("data-id") })
+          .then((response) => {
+            console.log(response.data);
+            e.target.parentElement.parentElement.remove();
+          })
+          .catch((err)=> {
+            console.log("Delete error:", err);
+          });
+           console.log("Iltimos qaytadan unrnib kuring");
+     }
+    }
+
+    // edit oprn
+
+    if (e.target.classList.contains("edit-goal")) {
+
+    }
 });

@@ -23,11 +23,21 @@
     <ul id="item-list" class="goal-list">
       <% if (typeof plans !== 'undefined' && plans && plans.length) { %>
         <% plans.forEach((plan) => { %>
-          <li class="goal-item">
+          <li class="goal-item" data-id="<%= plan._id %>">
             <span class="goal-text"><%= plan.reja %></span>
             <span class="goal-actions">
-              <button class="edit-goal" type="button">Uzgartrish</button>
-              <button class="delete-goal" type="button">Ochirash</button>
+              <button
+               class="edit-goal" 
+               data-id="<%= plan._id %>"
+               type="button">
+               O'zgartrish
+                </button>
+              <button
+               class="delete-goal"
+               data-id="<%= plan._id %>"
+                type="button">
+                Ochirash
+              </button>
             </span>
           </li>
         <% }) %>

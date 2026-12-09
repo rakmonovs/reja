@@ -853,7 +853,7 @@ footer {
   font-weight: 400;
   letter-spacing: -1px;
 }
-.goal-form {
+.create-form {
   height: 78px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 180px;
@@ -866,7 +866,7 @@ footer {
   background: #fff;
   box-shadow: 0 2px 7px rgba(0, 0, 0, .08);
 }
-.goal-form input {
+.create-form input {
   width: 100%;
   height: 38px;
   border: 1px solid #aaa;
@@ -1014,7 +1014,7 @@ footer {
 
   .reja-shell { width:min(100% - 24px,1120px); padding:20px 0; }
   .reja-card { padding:18px; }
-  .goal-form { grid-template-columns:1fr; }
+  .create-form { grid-template-columns:1fr; }
   .add-goal { width:100%; }
   .goals-head { align-items:flex-start; }
   .clear-goals { max-width:170px; height:auto; min-height:38px; }
