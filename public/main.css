@@ -892,7 +892,7 @@ footer {
   font-weight: 700;
 }
 .goal-list {
-  min-height: 196px;
+  min-height: 0;
   display: grid;
   align-content: start;
   gap: 0;
