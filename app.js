@@ -17,7 +17,7 @@ fs.readFile("database/user.json", "utf8", (error, data) => {
 });
 
 const db = require("./server").db();
-
+// 1 KRISH CODE
 app.use(express.static("public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -29,16 +29,12 @@ app.get("/", (req, res) => {
   res.render("reja");
 });
 
-app.post("/creat-itam", (req, res) => {
+app.post("/create-itam", (req, res) => {
   console.log("user entered /create-item");
   const new_reja = req.body.reja;
   db.collection("plans").insertOne({ reja: new_reja }, (err, data) =>{
-    if (err) {
-      console.log(err);
-      res.end("something went wrong");
-    } else {
-      res.end("seccessfully added");
-    }
+    console.log(data.ops);
+    res.json(data.ops[0]);
   }); 
 });
 

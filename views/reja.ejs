@@ -10,41 +10,46 @@
   <main class="reja-card">
     <h1 class="reja-title">REJA VA MAQSADLAR</h1>
 
-    <form class="goal-form" action="/creat-itam" method="POST">
-      <input name="reja" type="text" placeholder="" autocomplete="off">
-      <button class="add-goal" type="submit">Yangi Reja Qo‘shish</button>
+    <form id="create-form" class="create-form" action="/create-itam" method="POST">
+      <input
+       id="create-fild"
+       name="reja" 
+       type="text" 
+       placeholder=""
+        autocomplete="off">
+      <button class="add-goal" type="submit">Yangi Reja Qoshish</button>
     </form>
 
-    <ul class="goal-list">
+    <ul id="item-list" class="goal-list">
       <% if (typeof plans !== 'undefined' && plans && plans.length) { %>
         <% plans.forEach((plan) => { %>
           <li class="goal-item">
             <span class="goal-text"><%= plan.reja %></span>
             <span class="goal-actions">
-              <button class="edit-goal" type="button">Organirish</button>
+              <button class="edit-goal" type="button">Uzgartrish</button>
               <button class="delete-goal" type="button">Ochirash</button>
             </span>
           </li>
         <% }) %>
       <% } else { %>
         <li class="goal-item">
-          <span class="goal-text">engliz tilini organamiz</span>
+          <span class="goal-text">ingliz tilini organamiz</span>
           <span class="goal-actions">
-            <button class="edit-goal" type="button">Organirish</button>
+            <button class="edit-goal" type="button">Uzgartrish</button>
             <button class="delete-goal" type="button">Ochirash</button>
           </span>
         </li>
         <li class="goal-item">
           <span class="goal-text">ITni organamiz</span>
           <span class="goal-actions">
-            <button class="edit-goal" type="button">Organirish</button>
+            <button class="edit-goal" type="button">Uzgartrish</button>
             <button class="delete-goal" type="button">Ochirash</button>
           </span>
         </li>
         <li class="goal-item">
           <span class="goal-text">NodeJS Express framework organamiz</span>
           <span class="goal-actions">
-            <button class="edit-goal" type="button">Organirish</button>
+            <button class="edit-goal" type="button">Uzgartrish</button>
             <button class="delete-goal" type="button">Ochirash</button>
           </span>
         </li>
@@ -65,7 +70,9 @@
       <% } %>
     </ul>
 
-    <button class="clear-goals" type="button">Hamma Rejalarni O‘chirish</button>
+    <button class="clear-goals" type="button">Hamma Rejalarni Ochirish</button>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="/browser.js"></script>
 </body>
 </html>
