@@ -1,3 +1,29 @@
+// MITACK  D : 
+
+// Shunday function tuzing, u 2ta string parametr ega bolsin,
+//  hamda agar har ikkala string bir hil harflardan iborat bolsa 
+// true qaytarsin agar bir hil bulmasa false qaytarsin 
+
+
+
+
+function checkContent(apple1, apple2) {
+  if (apple1.length !== apple2.length) { // Uzunliklar har xil bo'lsa, harflar bir xil bo'lishi mumkin emas
+    return false; // Natija false qaytariladi
+  }
+  const apple1Letters = apple1.split("").sort(); // Birinchi sozni harflarga ajratib alifbo tartibida tartiblaydi
+  const apple2Letters = apple2.split("").sort(); // Ikkinchi sozni harflarga ajratib alifbo tartibida tartiblaydi
+
+  for (let i = 0; i < apple1Letters.length; i++) { // Har bir harfni ketma-ket tekshiradi
+    if (apple1Letters[i] !== apple2Letters[i]) { // Bir xil indeksdagi harflar farq qilsa
+      return false; // So'zlarda bir xil harflar yo'q
+    }
+  }
+  return true; // barcha harflar bir xil bo'lsa
+}
+console.log(checkContent("cjka", "jack")); // false
+
+
 // MITASK-C
 // Shunday Shop nomli class tuzing.
 // Constructoriga 3 xil mahsulot: non, lagmon va cola miqdorini pass qiling.
@@ -8,67 +34,58 @@
 // shop.sotish('non', 3); shop.qabul('cola', 4); shop.qoldiq()
 
 
-class Shop { // Do'kon ma'lumotlarini boshqaruvchi klass
-  constructor(non, lagmon, cola) { // Klassdan obyekt yaratishda boshlang'ich miqdorlarni qabul qiladi
-    this.non = non; // Non miqdorini obyekt ichida saqlaydi
-    this.lagmon = lagmon; // Lagmon miqdorini obyekt ichida saqlaydi
-    this.cola = cola; // Cola miqdorini obyekt ichida saqlaydi
-  }
+// class Shop { // Do'kon ma'lumotlarini boshqaruvchi klass
+//   constructor(non, lagmon, cola) { // Klassdan obyekt yaratishda boshlang'ich miqdorlarni qabul qiladi
+//     this.non = non; // Non miqdorini obyekt ichida saqlaydi
+//     this.lagmon = lagmon; // Lagmon miqdorini obyekt ichida saqlaydi
+//     this.cola = cola; // Cola miqdorini obyekt ichida saqlaydi
+//   }
 
-  vaqt() { // Hozirgi soat va minutni qaytaruvchi method
-    const hozir = new Date(); // Tizim vaqtini oladi
-    const soat = hozir.getHours(); // Hozirgi soatni oladi
-    const minut = String(hozir.getMinutes()).padStart(2, "0"); // Minutni ikki raqamli formatga aylantiradi
+//   vaqt() { // Hozirgi soat va minutni qaytaruvchi method
+//     const hozir = new Date(); // Tizim vaqtini oladi
+//     const soat = hozir.getHours(); // Hozirgi soatni oladi
+//     const minut = String(hozir.getMinutes()).padStart(2, "0"); // Minutni ikki raqamli formatga aylantiradi
 
-    return `${soat}:${minut}`; // Soat va minutni "20:40" ko'rinishida qaytaradi
-  }
+//     return `${soat}:${minut}`; // Soat va minutni "20:40" ko'rinishida qaytaradi
+//   }
 
-  qoldiq() { // Do'kondagi mavjud mahsulotlarni ko'rsatadi
-    const vaqt = this.vaqt(); // Hozirgi vaqtni oladi
-    const natija = `hozir ${vaqt}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`; // Qoldiq xabarini tayyorlaydi
+//   qoldiq() { // Do'kondagi mavjud mahsulotlarni ko'rsatadi
+//     const vaqt = this.vaqt(); // Hozirgi vaqtni oladi
+//     const natija = `hozir ${vaqt}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`; // Qoldiq xabarini tayyorlaydi
 
-    console.log(natija); // Qoldiq xabarini terminalga chiqaradi
-    return natija; // Tayyorlangan xabarni qaytaradi
-  }
+//     console.log(natija); // Qoldiq xabarini terminalga chiqaradi
+//     return natija; // Tayyorlangan xabarni qaytaradi
+//   }
 
-  sotish(nom, miqdor) { // Berilgan mahsulotni sotish methodi
-    const vaqt = this.vaqt(); // Hozirgi vaqtni oladi
+//   sotish(nom, miqdor) { // Berilgan mahsulotni sotish methodi
+//     const vaqt = this.vaqt(); // Hozirgi vaqtni oladi
 
-    if (typeof this[nom] !== "number" || this[nom] < miqdor) { // Mahsulot mavjud emas yoki qoldiq yetarli emasligini tekshiradi
-      console.log(`hozir ${vaqt}da yetarli ${nom} mavjud emas!`); // Sotib bo'lmaslik xabarini chiqaradi
-      return; // Methodni to'xtatadi
-    }
+//     if (typeof this[nom] !== "number" || this[nom] < miqdor) { // Mahsulot mavjud emas yoki qoldiq yetarli emasligini tekshiradi
+//       console.log(`hozir ${vaqt}da yetarli ${nom} mavjud emas!`); // Sotib bo'lmaslik xabarini chiqaradi
+//       return; // Methodni to'xtatadi
+//     }
 
-    this[nom] -= miqdor; // Mahsulot miqdorini sotilgan miqdorga kamaytiradi
-    console.log(`hozir ${vaqt}da ${miqdor}ta ${nom} sotildi!`); // Sotilgan mahsulot haqida xabar chiqaradi
-  }
+//     this[nom] -= miqdor; // Mahsulot miqdorini sotilgan miqdorga kamaytiradi
+//     console.log(`hozir ${vaqt}da ${miqdor}ta ${nom} sotildi!`); // Sotilgan mahsulot haqida xabar chiqaradi
+//   }
 
-  qabul(nom, miqdor) { // Yangi mahsulot qabul qilish methodi
-    const vaqt = this.vaqt(); // Hozirgi vaqtni oladi
+//   qabul(nom, miqdor) { // Yangi mahsulot qabul qilish methodi
+//     const vaqt = this.vaqt(); // Hozirgi vaqtni oladi
 
-    if (typeof this[nom] !== "number") { // Mahsulot bu yerda ilgari mavjud emasligini tekshiradi
-      this[nom] = 0; // Yangi mahsulot uchun boshlang'ich miqdorni nolga tenglaydi
-    }
+//     if (typeof this[nom] !== "number") { // Mahsulot bu yerda ilgari mavjud emasligini tekshiradi
+//       this[nom] = 0; // Yangi mahsulot uchun boshlang'ich miqdorni nolga tenglaydi
+//     }
 
-    this[nom] += miqdor; // Qabul qilingan miqdorni mahsulotga qo'shadi
-    console.log(`hozir ${vaqt}da ${miqdor}ta ${nom} qabul qilindi!`); // Qabul xabarini chiqaradi
-  }
-}
+//     this[nom] += miqdor; // Qabul qilingan miqdorni mahsulotga qo'shadi
+//     console.log(`hozir ${vaqt}da ${miqdor}ta ${nom} qabul qilindi!`); // Qabul xabarini chiqaradi
+//   }
+// }
 
-const shop = new Shop(4, 5, 2); // 4 ta non, 5 ta lagmon va 2 ta cola bilan Shop obyektini yaratadi
-shop.qoldiq(); // Boshlang'ich qoldiqni chiqaradi
-shop.sotish("non", 3); // 3 ta nonni sotadi
-shop.qabul("cola", 4); // 4 ta cola qabul qiladi
-shop.qoldiq(); // Yangilangan qoldiqni chiqaradi
-
-
-
-
-
-
-
-
-
+// const shop = new Shop(4, 5, 2); // 4 ta non, 5 ta lagmon va 2 ta cola bilan Shop obyektini yaratadi
+// shop.qoldiq(); // Boshlang'ich qoldiqni chiqaradi
+// shop.sotish("non", 3); // 3 ta nonni sotadi
+// shop.qabul("cola", 4); // 4 ta cola qabul qiladi
+// shop.qoldiq(); // Yangilangan qoldiqni chiqaradi
 
 
 

@@ -41,18 +41,43 @@ app.post("/create-itam", (req, res) => {
   }); 
 });
 
+app.post("/edit-item", (req, res) => {
+  // EDIT VAZIFASI: matnni yangilash uchun reja ID va yangi qiymatni qabul qiladi,
+  // MongoDB dagi reja hujjatini $set operatori orqali yangilaydi.
+  const id = req.body.id;
+  const goal = req.body.goal;
+
+  db.collection("plans").updateOne(
+    { _id: new mongodb.ObjectId(id) },
+    { $set: { reja: goal } },
+    function (err, data) {
+      res.json({ stat: "success" });
+    }
+  );
+});
+
 app.post("/delete-itam", (req, res) => {
-  //console.log("delete rpoute ishladi");
+  // DELETE VAZIFASI: reja ID sini qabul qiladi va MongoDB dan shu hujjatni o'chiradi.
+  const id = req.body.id;
 
-const id = req.body.id;
-//console.log("kelgan id:", id);
+  db.collection("plans").deleteOne(
+    { _id: new mongodb.ObjectId(id)},
+    function (err, data) {
+      res.json({stat: "success"});
+    }
+  );
+});
 
-db.collection("plans").deleteOne(
-  { _id: new mongodb.ObjectId(id)},
-  function (err, data) {
-    res.json({stat: "success"});
-  }
-);
+app.post("/clear-items", (req, res) => {
+  // CLEAR ALL VAZIFASI: plans kolleksiyasidagi barcha reja hujjatlarini o'chiradi.
+  db.collection("plans").deleteMany({}, function (err, data) {
+    if (err) {
+      console.log("Clear all error:", err);
+      return res.status(500).json({ stat: "error" });
+    }
+
+    res.json({ stat: "success", deletedCount: data.deletedCount });
+  });
 });
 
 app.get("/", function (req, res) {
